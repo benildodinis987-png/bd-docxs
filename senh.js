@@ -60,7 +60,7 @@ function gerarHoraConsulta(posicao) {
 }
 
 /**
- * CHAMADA REAL À API DA PAYSUITE
+ * CHAMADA REAL À API DA PAYSUITE (COM REFERÊNCIA CORRIGIDA)
  */
 async function efetuarPagamentoRealPaySuite(metodo, numeroCliente, valor) {
     // Define o canal correto para a API
@@ -69,11 +69,14 @@ async function efetuarPagamentoRealPaySuite(metodo, numeroCliente, valor) {
         channel = "emola";
     }
 
+    // A referência agora contém APENAS letras e números (sem hífens ou caracteres especiais)
+    const referenceClean = "SENHA" + Date.now();
+
     const payload = {
         amount: parseFloat(valor),
         phone: numeroCliente.trim(),
         channel: channel,
-        reference: "SENHA-" + Date.now()
+        reference: referenceClean
     };
 
     const response = await fetch(PAYSUITE_CONFIG.URL, {
@@ -94,7 +97,6 @@ async function efetuarPagamentoRealPaySuite(metodo, numeroCliente, valor) {
 
     return data;
 }
-
 /**
  * CONFIRMAR PAGAMENTO E DISPARAR O DOWNLOAD DO PDF IMEDIATAMENTE
  */
